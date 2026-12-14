@@ -8,13 +8,12 @@
 
   <!-- The title will store the name of my website, this appears in the browser tab -->
   <title>Michelle Parson Design</title>
-    <script type="text/javascript" src="darkmode.js" defer></script>
-
-      <script src="https://unpkg.com/scrollreveal"></script>
-
-  <script src="utilities.js"></script>
-  <link rel="preload" href="world_light.png" as="image" fetchpriority="high">
-  <link rel="preload" href="world_dark.png" as="image">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js" defer></script>
+  <script src="darkmode.js" defer></script>
+  <script src="utilitites.js" defer></script>
+  <link rel="preload" href="world_light_1350.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="world_dark_1350.webp" as="image">
 </head>
 <body>
 
@@ -47,16 +46,23 @@
   <!-- everything inside of main will live on the home page -->
 <main class="site">
 <div class="portfolio-map">
+
   <img
-    id="portfolio-map-image"
-    src="world_light.png"
-    alt="An illustrated floating town with landmarks you can explore"
-    width="4000"
-    height="3388"
-    loading="eager"
-    fetchpriority="high"
-    decoding="sync"
-  >
+  id="portfolio-map-image"
+  src="world_light_1350.webp"
+  srcset="
+    world_light_640.webp 640w,
+    world_light_1000.webp 1000w,
+    world_light_1350.webp 1350w,
+    world_light_2000.webp 2000w
+  "
+  sizes="(max-width: 1350px) 100vw, 1350px"
+  alt="An illustrated floating town with landmarks you can explore"
+  width="4000"
+  height="3388"
+  loading="eager"
+  fetchpriority="high"
+>
 
   <svg
     class="portfolio-map__links"

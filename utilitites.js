@@ -26,12 +26,6 @@ window.onload = function() {
     let Conntact_button = ""
 }   
 */
-window.onload = function() {
-    ScrollReveal().reveal('.site', {delay: 1000});
-};
-
-
-
 /* carosuel pictures 
 
 const track = document.querySelector('.carousel-track');
@@ -136,6 +130,27 @@ aria-labelledby="carousel=1-title"
 
 
 // ---- ThirdSpace image and video carousel ----
+// ---- Optional ScrollReveal animations ----
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.ScrollReveal !== 'function') return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  const reveal = window.ScrollReveal({
+    distance: '18px',
+    duration: 500,
+    easing: 'ease-out',
+    origin: 'bottom',
+    reset: true,
+    viewFactor: 0.15
+  });
+
+  reveal.reveal('#hero-header, #hero-statement, #about, #projects article, #contact, #ending-credits, #methods-outcomes, #program-objectives', {
+    interval: 80
+  });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const carousel = document.querySelector('.carousel[aria-label="Photo Gallery"]');
   if (!carousel) return;

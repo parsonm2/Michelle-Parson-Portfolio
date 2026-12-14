@@ -9,9 +9,15 @@ const setThemeImages = (isDark) => {
     }
 
     if (portfolioMap) {
-        portfolioMap.src = isDark
-            ? 'world_dark.png'
-            : 'world_light.png'
+        const isDarkTheme = isDark
+
+        portfolioMap.src = isDarkTheme
+            ? 'world_dark_1350.webp'
+            : 'world_light_1350.webp'
+
+        portfolioMap.srcset = isDarkTheme
+            ? 'world_dark_640.webp 640w, world_dark_1000.webp 1000w, world_dark_1350.webp 1350w, world_dark_2000.webp 2000w'
+            : 'world_light_640.webp 640w, world_light_1000.webp 1000w, world_light_1350.webp 1350w, world_light_2000.webp 2000w'
     }
 }
 
@@ -43,4 +49,26 @@ if (themeSwitch) {
         darkmode !== "active" ? enableDarkmode() : disableDarkmode()
     })
 }
+
+// ---- Shared click sound for interactive elements ----
+const clickSound = new Audio('onclick_audio.wav')
+clickSound.preload = 'auto'
+clickSound.volume = 0.45
+
+const playClickSound = () => {
+    clickSound.pause()
+    clickSound.currentTime = 0
+
+    clickSound.play().catch(() => {
+        // Some browsers block audio if it is not started by a user gesture.
+    })
+}
+
+document.addEventListener('click', (event) => {
+    const interactiveElement = event.target.closest(
+        'a, button, input, select, textarea, summary, [role="button"]'
+    )
+
+    if (interactiveElement) playClickSound()
+})
 

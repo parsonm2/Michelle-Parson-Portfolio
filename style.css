@@ -1,5 +1,5 @@
 :root {
-    --primary-bg: #;
+    --primary-bg: #ffff;
     --primary-text: #444;
     --secondary-bg: #bcd979;
     --standard-gap: 40px;
@@ -236,7 +236,8 @@ h3 {
 }
 
 #logo img{
-    width: 100px;
+    width: clamp(110px, 12vw, 150px);
+    height: auto;
 }
 
 #logo img:hover{
@@ -486,6 +487,8 @@ h3 {
 }
 
 #theme-switch svg{
+  width: 24px;
+  height: 24px;
     fill:var(--primary-text);
 }
 
@@ -1076,58 +1079,26 @@ ol, li {
 
 .portfolio-map {
   position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 1350px, calc((100svh - 180px) * 1.18064));
+  aspect-ratio: 4000 / 3388;
+  margin: 0 0 2rem;
   overflow: hidden;
 }
 
-.portfolio-map > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4000 / 3388;
-}
-
+.portfolio-map > img,
 .portfolio-map__links {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  pointer-events: none;
 }
 
-.portfolio-map .map-hit {
-  fill: transparent;
-  stroke: transparent;
-  stroke-width: 3;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  pointer-events: fill;
-  cursor: pointer;
+.portfolio-map > img {
+  object-fit: fill;
 }
-
-.portfolio-map .map-glow {
-  fill: #fff2a8;
-  filter: blur(5px);
-  opacity: 0;
-  transition: opacity 160ms ease-out;
-}
-
-.portfolio-map__links a:is(:hover, :focus-visible) .map-glow {
-  opacity: 0.65;
-}
-
-.portfolio-map__links a:focus-visible .map-hit {
-  stroke: #342614;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-map .map-glow {
-    transition: none;
-  }
-}
-
 
 body {
     --logo: url(MPlogo_light.png) no-repeat;
@@ -1145,4 +1116,38 @@ body {
 
 body[data-theme="dark"] {
     --portfolio-map: url(world_dark.png) no-repeat;
+}
+
+.map-hit {
+  fill: transparent !important;
+  stroke: transparent;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: fill;
+  cursor: pointer;
+}
+
+.portfolio-map .map-glow {
+  fill: #fff2a8;
+  stroke: none;
+  filter: blur(5px);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  pointer-events: none;
+}
+
+.portfolio-map__links a:hover .map-glow,
+.portfolio-map__links a:focus-visible .map-glow {
+  opacity: 0.65;
+}
+
+.portfolio-map__links a:focus-visible .map-hit {
+  stroke: #342614;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-map .map-glow {
+    transition: none;
+  }
 }
