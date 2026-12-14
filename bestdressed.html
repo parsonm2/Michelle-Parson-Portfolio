@@ -47,37 +47,27 @@
             </section>
         <section id="bestdressed-images">
             <h3>View Project Media</h3>
-<!-- Project demo vid lives here -->
- <iframe width="560" height="315" src="https://www.youtube.com/embed/z_OO4eCFkTU?si=AmHrgtubFHrEXvlg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<!-- This is where I will put my image -->
-<a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_1.png" alt="Title screen — the start screen players see on launch, with Play, Help, and Quit options."></a>
 
- <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_2.png" alt="Character customization — players choose a skin tone before their theme is revealed."></a>
+            <div class="bestdressed-carousel" aria-label="Best Dressed Photo Gallery">
+                <div class="bestdressed-carousel-track">
+                    <div class="bestdressed-carousel-slide">
+                        <iframe src="https://www.youtube.com/embed/z_OO4eCFkTU?si=AmHrgtubFHrEXvlg" title="Best Dressed project demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_1.png" alt="Title screen — the start screen players see on launch, with Play, Help, and Quit options."></div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_2.png" alt="Character customization — players choose a skin tone before their theme is revealed."></div>
+                    <div class="bestdressed-carousel-slide"><img src="FFlogictree.png" alt="Full logic tree structure showing all branching paths across themes, choices, and weighted outcomes."></div>
+                    <div class="bestdressed-carousel-slide"><img src="FFlogictreemini.png" alt="Detail view of a single branch — zoomed in to show the written decision nodes and outcome weights."></div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_4.png" alt="Dressing room with character centered — players see their avatar while selecting outfit options."></div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_5.png" alt="Dressing room alternate view — outfit selection UI with character in center frame."></div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_3.png" alt="Chat bubble prototype — UI concept for displaying game outcome messages to the player."></div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_6.png" alt="Wedding theme — positive ending scene."></div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_7.png" alt="Wedding theme — neutral ending scene."></div>
+                    <div class="bestdressed-carousel-slide"><img src="bestdressed_8.png" alt="Wedding theme — negative ending scene."></div>
+                </div>
 
- <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="FFlogictree.png" alt="Full logic tree structure showing all branching paths across themes, choices, and weighted outcomes."></a>
-
- <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="FFlogictreemini.png" alt="Detail view of a single branch — zoomed in to show the written decision nodes and outcome weights."></a>
-
- <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_4.png" alt="Dressing room with character centered — players see their avatar while selecting outfit options."></a>
-
- <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_5.png" alt="Dressing room (alternate view) — outfit selection UI with character in center frame."></a>
-
- <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_3.png" alt="Chat bubble prototype — UI concept for displaying game outcome messages to the player."></a>
-
- <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_6.png" alt="Wedding theme — positive ending scene: 'You showed up to the wedding and everyone couldn't stop complimenting you.'"></a> 
-
-  <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_7.png" alt="Wedding theme — neutral ending scene: a middle-ground outcome for a balanced score."></a> 
-
-  <!-- This is where I will put my image -->
- <a class="bestdressed_pic" href="#bestdressed.html"><img src="bestdressed_8.png" alt="Wedding theme — negative ending scene: 'You showed up to the wedding, but your outfit felt completely off.'"></a> 
+                <button class="carousel-btn prev" type="button" aria-label="Previous Best Dressed image">&#10094;</button>
+                <button class="carousel-btn next" type="button" aria-label="Next Best Dressed image">&#10095;</button>
+            </div>
         </section>
         <section id="ending-credits">
             <h2 id="ending-heading">Endings & Scoring</h2>
@@ -154,5 +144,6 @@
     <footer>
         <p>Copyright &copy; Michelle Parson 2026</p>
     </footer>
+    <script src="utilitites.js" defer></script>
 </body>
 </html>

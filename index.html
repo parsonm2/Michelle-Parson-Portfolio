@@ -13,14 +13,15 @@
       <script src="https://unpkg.com/scrollreveal"></script>
 
   <script src="utilities.js"></script>
-  
+  <link rel="preload" href="world_light.png" as="image" fetchpriority="high">
+  <link rel="preload" href="world_dark.png" as="image">
 </head>
 <body>
 
   <!-- My header stays the same on every page -->
   <header>
   
-        <a class="logo" href="index.html"><img src="mp-logo.png" alt="Logo Placeholder"></a>
+        <a class="logo" href="index.html"><img id="site-logo" src="MPlogo_light.png" alt="Michelle Parson logo"></a>
 
         <nav id="menu" class="wayfinder" 
     aria-label="Primary">
@@ -33,29 +34,94 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li>
+          <button id="theme-switch" type="button" aria-label="Switch between dark and light mode">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#E8EAED"><path d="M12,21q-3.75,0-6.38-2.63T3,12T5.63,5.63T12,3q0.35,0 0.69,0.02q0.34,0.02 0.66,0.07q-1.03,0.73-1.64,1.89T11.1,7.5q0,2.25 1.57,3.82T16.5,12.9q1.38,0 2.53-0.61t1.88-1.64q0.05,0.33 0.07,0.66T21,12q0,3.75-2.63,6.38T12,21Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#E8EAED"><path d="M8.46,15.54Q7,14.08 7,12Q7,9.92 8.46,8.46T12,7t3.54,1.46T17,12t-1.46,3.54T12,17q-2.07,0-3.54-1.46ZM5,13H1V11H5v2Zm18,0H19V11h4v2ZM11,5V1h2V5H11Zm0,18V19h2v4H11ZM6.4,7.75L3.88,5.32L5.3,3.85l2.4,2.5L6.4,7.75Zm12.3,12.4l-2.42-2.52l1.32-1.38l2.52,2.43L18.7,20.15ZM16.25,6.4l2.43-2.52L20.15,5.3l-2.5,2.4l-1.4-1.3ZM3.85,18.7l2.53-2.43L7.75,17.6L5.33,20.13L3.85,18.7Z"/></svg>
+          </button>
+        </li>
       </ul>
     </nav>
 
-  <button id="theme-switch">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#E8EAED"><path d="M12,21q-3.75,0-6.38-2.63T3,12T5.63,5.63T12,3q0.35,0 0.69,0.02q0.34,0.02 0.66,0.07q-1.03,0.73-1.64,1.89T11.1,7.5q0,2.25 1.57,3.82T16.5,12.9q1.38,0 2.53-0.61t1.88-1.64q0.05,0.33 0.07,0.66T21,12q0,3.75-2.63,6.38T12,21Z"/></svg>
-   <!--dark mode above, light mode below-->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#E8EAED"><path d="M8.46,15.54Q7,14.08 7,12Q7,9.92 8.46,8.46T12,7t3.54,1.46T17,12t-1.46,3.54T12,17q-2.07,0-3.54-1.46ZM5,13H1V11H5v2Zm18,0H19V11h4v2ZM11,5V1h2V5H11Zm0,18V19h2v4H11ZM6.4,7.75L3.88,5.32L5.3,3.85l2.4,2.5L6.4,7.75Zm12.3,12.4l-2.42-2.52l1.32-1.38l2.52,2.43L18.7,20.15ZM16.25,6.4l2.43-2.52L20.15,5.3l-2.5,2.4l-1.4-1.3ZM3.85,18.7l2.53-2.43L7.75,17.6L5.33,20.13L3.85,18.7Z"/></svg>
-    </button>
   </header>
   <!-- everything inside of main will live on the home page -->
 <main class="site">
+<div class="portfolio-map">
+  <img
+    id="portfolio-map-image"
+    src="world_light.png"
+    alt="An illustrated floating town with landmarks you can explore"
+    width="4000"
+    height="3388"
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+  >
+
+  <svg
+    class="portfolio-map__links"
+    viewBox="0 0 1000 847"
+    preserveAspectRatio="none"
+    aria-label="Explore the portfolio"
+  >
+    <a href="about.html" aria-label="Yellow house: About">
+      <ellipse class="map-glow" cx="596" cy="154" rx="49" ry="8" />
+      <polygon class="map-hit" points="566,53 633,53 644,70 629,70 628,94 652,96 671,118 651,118 648,153 641,162 623,161 608,155 578,156 560,161 544,154 546,115 526,114 543,96 564,94 572,72 564,72" />
+    </a>
+
+    <a href="#contact" aria-label="Mailbox: Contact">
+      <ellipse class="map-glow" cx="634" cy="190" rx="12" ry="4" />
+      <polygon class="map-hit" points="620,181 632,174 642,168 647,171 647,185 641,193 625,196 620,192" />
+    </a>
+
+    <a href="error.html" aria-label="Heart statue">
+      <ellipse class="map-glow" cx="708" cy="313" rx="24" ry="7" />
+      <polygon class="map-hit" points="692,250 699,239 711,237 722,243 735,236 744,242 748,251 741,269 726,283 726,288 734,294 733,314 719,325 683,316 682,294 702,285 709,282 698,271" />
+    </a>
+
+    <a href="bestdressed.html" aria-label="Boutique">
+      <ellipse class="map-glow" cx="793" cy="350" rx="39" ry="8" />
+      <polygon class="map-hit" points="795,167 801,166 807,178 804,194 819,207 829,230 828,256 828,268 840,292 845,300 836,304 835,340 829,353 824,366 815,369 808,350 775,352 766,365 756,360 751,347 744,346 744,302 740,300 748,282 761,264 764,233 776,215 790,198 791,181" />
+    </a>
+
+    <a href="error.html" aria-label="Car: Auto UX case study">
+      <ellipse class="map-glow" cx="637" cy="383" rx="28" ry="7" />
+      <polygon class="map-hit" points="600,353 605,342 615,333 632,324 643,329 648,336 660,338 670,343 672,352 667,369 670,381 666,389 641,391 631,383 623,381 615,371 606,367" />
+    </a>
+
+    <a href="error.html" aria-label="Playground">
+      <ellipse class="map-glow" cx="299" cy="304" rx="78" ry="10" />
+      <polygon class="map-hit" points="194,243 204,228 221,221 246,218 273,223 307,234 334,238 359,237 384,239 404,251 412,264 416,281 407,293 377,305 351,309 317,313 279,317 252,324 230,319 214,299 201,279 193,261" />
+    </a>
+
+    <a href="research.html" aria-label="School">
+      <ellipse class="map-glow" cx="231" cy="198" rx="54" ry="8" />
+      <polygon class="map-hit" points="167,186 177,148 192,130 211,115 212,85 219,62 231,50 244,43 260,53 272,75 269,84 270,115 279,131 285,153 291,187 292,203 282,211 233,211 221,200 187,193" />
+    </a>
+
+    <a href="thirdspace.html" aria-label="Fountain park: ThirdSpace project">
+      <ellipse class="map-glow" cx="541" cy="478" rx="43" ry="10" />
+      <polygon class="map-hit" points="339,444 350,406 380,398 411,399 437,386 458,367 477,349 504,344 527,347 552,359 575,377 607,395 638,409 669,429 695,447 701,478 701,532 672,528 644,524 612,529 585,530 557,521 521,506 494,500 468,503 440,500 409,486 375,482 349,470 335,458" />
+    </a>
+
+    <a href="error.html" aria-label="Take the portfolio tour">
+      <ellipse class="map-glow" cx="213" cy="508" rx="29" ry="7" />
+      <polygon class="map-hit" points="173,453 190,456 214,466 235,476 260,489 252,514 246,533 225,525 198,515 166,506 171,479" />
+    </a>
+  </svg>
+</div>
 
   <section id="hero">
     <!-- hero statement -->
-     <h1 id="hero-header">Hi, I'm Michelle Parson</h1>
-    <h2 id="hero-statement">UX Reseacher, Human-Centered Designer and Creative based in Michigan</h2> 
+     <h1 id="hero-header">Hello World!</h1>
+    <h2 id="hero-statement">I'm Michelle! UX Systems Thinker, Human-Centered Designer and Technoid Philosopher based in Michigan.</h2> 
     </section>
     <section id="about">
     <h2 id="about-heading">About</h2>
-   <p>I bridge <strong>communication sciences, philosophy, and digital anthropology</strong> to research multifaceted problems and design digital solutions.</p>
-   <div class="container">
+   <p>I ask <strong>big questions</strong> about the relationship between <strong>society and technology.</strong> My work bridges <strong>communication sciences, philosophy, and digital antrhopology</strong> to design solutions which empower<strong> human flourishing.</strong></p>
+   <!-- <div class="container">
       <a class="tree_image" href="#index.html"><img src="treehardware-removebg-preview.png" alt="Tree roots transform into computer hardware wiring"></a>
-    </div>
+    </div> -->
   </section>
    <!-- Here I will contain all of my case studies and projects I want to show off -->
   <section id="projects">

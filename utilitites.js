@@ -1,4 +1,4 @@
-   /* function Contact_button() {
+/* function Contact_button() {
           alert("Success!");
         }
 
@@ -86,7 +86,7 @@ prevButton.addEventListener('click', () => {
 
 
 
-
+/*
 const track = document.querySelector('.carousel-track');
 const slides = Array.from(track.children);
 const nextButton = document.querySelector('.next');
@@ -109,4 +109,140 @@ prevButton.addEventListener('click', () => {
 });
 
 
+*/
+/*
+<div 
+id="carousel-1"
+class="carousel"
+role="region"
+aria-labelledby="carousel=1-title"
+> 
+<h2 id="carosuel-1-title">...</h2> 
+
+<div
+    class="slide"
+    role="tabpanel"
+    aria-labelledby="carousel-1-slide-1-title"
+
+>
+    <div class="slide-content">
+        <h3 id="carousel-1-slide-1-title:" class="slide-caption">...</h3>
+    </div>
+</div>
+*/
+
+
+
+
+
+// ---- ThirdSpace image and video carousel ----
+document.addEventListener('DOMContentLoaded', () => {
+  const carousel = document.querySelector('.carousel[aria-label="Photo Gallery"]');
+  if (!carousel) return;
+
+  const track = carousel.querySelector('.carousel-track');
+  const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+  const nextButton = carousel.querySelector('.carousel-btn.next');
+  const prevButton = carousel.querySelector('.carousel-btn.prev');
+
+  if (!track || slides.length === 0 || !nextButton || !prevButton) return;
+
+  let currentIndex = 0;
+
+  function updateCarousel() {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  nextButton.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateCarousel();
+  });
+
+  prevButton.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateCarousel();
+  });
+
+  carousel.setAttribute('tabindex', '0');
+  carousel.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') nextButton.click();
+    if (event.key === 'ArrowLeft') prevButton.click();
+  });
+
+  updateCarousel();
+});
+
+// ---- ThirdSpace wireframe carousel ----
+document.addEventListener('DOMContentLoaded', () => {
+  const carousel = document.querySelector('.wireframe-carousel');
+  if (!carousel) return;
+
+  const track = carousel.querySelector('.wireframe-carousel-track');
+  const slides = Array.from(carousel.querySelectorAll('.wireframe-carousel-slide'));
+  const nextButton = carousel.querySelector('.carousel-btn.next');
+  const prevButton = carousel.querySelector('.carousel-btn.prev');
+
+  if (!track || slides.length === 0 || !nextButton || !prevButton) return;
+
+  let currentIndex = 0;
+
+  function updateCarousel() {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  nextButton.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateCarousel();
+  });
+
+  prevButton.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateCarousel();
+  });
+
+  carousel.setAttribute('tabindex', '0');
+  carousel.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') nextButton.click();
+    if (event.key === 'ArrowLeft') prevButton.click();
+  });
+
+  updateCarousel();
+});
+
+// ---- Best Dressed image and video carousel ----
+document.addEventListener('DOMContentLoaded', () => {
+  const carousel = document.querySelector('.bestdressed-carousel');
+  if (!carousel) return;
+
+  const track = carousel.querySelector('.bestdressed-carousel-track');
+  const slides = Array.from(carousel.querySelectorAll('.bestdressed-carousel-slide'));
+  const nextButton = carousel.querySelector('.carousel-btn.next');
+  const prevButton = carousel.querySelector('.carousel-btn.prev');
+
+  if (!track || slides.length === 0 || !nextButton || !prevButton) return;
+
+  let currentIndex = 0;
+
+  function updateCarousel() {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  nextButton.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateCarousel();
+  });
+
+  prevButton.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateCarousel();
+  });
+
+  carousel.setAttribute('tabindex', '0');
+  carousel.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') nextButton.click();
+    if (event.key === 'ArrowLeft') prevButton.click();
+  });
+
+  updateCarousel();
+});
 
