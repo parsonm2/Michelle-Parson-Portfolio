@@ -345,6 +345,14 @@ h3 {
     transform: scale(1.1);
 }
 
+
+#dog_img img {
+    width: 500px;
+    align-items: center;
+    object-fit: scale-down;
+    height: auto;
+    justify-content: center;
+}
 /*
 @media (min-width: 600px) {
     #projects {
@@ -1150,4 +1158,46 @@ body[data-theme="dark"] {
   .portfolio-map .map-glow {
     transition: none;
   }
+}
+
+
+
+/* Below I will write the rules for the div classes on my about me section */ 
+
+
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 20px;
+}
+    
+.div1 {
+    grid-column: span 2 / span 2;
+    grid-row: span 3 / span 3;
+}
+
+.div2 {
+    grid-column: span 2 / span 2;
+    grid-row: span 3 / span 3;
+    grid-column-start: 3;
+}
+
+.div3 {
+    grid-row: span 3 / span 3;
+    grid-column-start: 5;
+}
+
+.div4 {
+    grid-column: span 3 / span 3;
+    grid-row: span 3 / span 3;
+    grid-row-start: 4;
+}
+
+.div5 {
+    grid-column: span 2 / span 2;
+    grid-row: span 3 / span 3;
+    grid-column-start: 4;
+    grid-row-start: 4;
 }

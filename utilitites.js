@@ -261,3 +261,35 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCarousel();
 });
 
+
+
+
+
+const table = document.getElementById('turntable');
+
+function toggle() {
+  table.classList.toggle('playing');
+}
+
+table.addEventListener('click', toggle);
+table.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventEvent();
+    toggle();
+  }
+});
+
+
+
+
+
+// ---- Record turntable ----
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.flip, .turntable').forEach((button) => {
+    button.addEventListener('click', () => {
+      const isPressed = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!isPressed));
+      button.classList.toggle('playing', !isPressed);
+    });
+  });
+});
