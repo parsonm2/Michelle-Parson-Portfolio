@@ -6,6 +6,8 @@
      <!-- I will use a link rel to reference my css style sheet below -->
     <link rel="stylesheet" href="style.css">
     <title>About Me</title>
+    <!--
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js" defer></script> -->
     <script src="darkmode.js" defer></script>
     <script src="utilitites.js" defer></script>
 </head>
@@ -25,13 +27,26 @@
       </ul>
     </nav>
 </header>
-    <main>
+    <main class="about-page-main">
     <section id="about-page-section">
     <h1 id="context-heading">A little context...</h1>
-    <p>I'm a UX researcher and designer who believes that people are experts in their own lives. The people who use the products and services we design for should be at the center of the design process. The best products are designed with discernment for the interdependent nature of the product's existence within the ecological context of the user's life. As designers, we have an obligation to shape our product for the people using it. This begins with a genuine curiosity about people, their behaviors, goals, motivations, ideas, attitudes, and the friction they encounter and navigate in every day life.</p>
+    <p>I'm a May 2027 graduate studying Information Science and Philosophy at Michigan State University.</p>
+      
+      <p>I draw on moral philosophy, humanity-centered design, and qualitative research to inform my work as a UX researcher and designer. I have a passion for designing products and services that are accessible, inclusive, and equitable for all users.</p>
+
+      <p>Read more about me on the MSU website!
+        
+ 
+
+           <a class="article-link" href="https://cal.msu.edu/news/msu-student-selected-for-national-humanities-innovators-program/"><img id="article-link-image" src="article_shortcut_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" alt="Article link image"></a>
+      </p>
+      
+      <!--
+      I'm a UX researcher and designer who believes that people are experts in their own lives. The people who use the products and services we design for should be at the center of the design process. The best products are designed with discernment for the interdependent nature of the product's existence within the ecological context of the user's life. As designers, we have an obligation to shape our product for the people using it. This begins with a genuine curiosity about people, their behaviors, goals, motivations, ideas, attitudes, and the friction they encounter and navigate in every day life.</p>
 <p>My work sits at the intersection of qualitative research and systematic design. I'm drawn to complex problems that sit in between interdependent societal systems, and how to design these systems with humans who use and live within them in mind to better serve underrepresented communities and use design as a tool to enhance the human experience.</p>
-<p>Previously a Coach and Group Fitness Class Leader, my experience personalizing experiences for people has equipped me to design with a human-centered approach. Currently open to new collaborations.</p>
-<!-- This is where I will put my image -->
+<p>Previously a Coach and Group Fitness Class Leader, my experience personalizing experiences for people has equipped me to design with a human-centered approach. Currently open to new collaborations.</p
+-->
+  <!-- This is where I will put my image -->
 <div class="card"> 
 <a class="aboutme" href="#about.html"><img src="aboutme.png" alt="Photo of Michelle Parson, smiling seated at a table"></a>
 </div>
@@ -59,52 +74,60 @@
 <section class="about" id="about">
 <img class="clouds" src="clouds_.png" alt="Clouds in the sky">
 
-  <h2>About me</h2>
+  <h2>About Me!</h2>
   <div class="parent">
     <div class="div1">
       <button class="flip" type="button" aria-pressed="false" aria-label="Show Michigan as a mitten">
-        <img class="state" src="michigan.png" alt="">
-        <img class="mitten" src="mitten.png" alt="">
+        <img class="state" src="michigan_.png" alt="State of Michigan map">
+        <img class="mitten" src="mitten.png" alt="Map of Michigan in the form of a mitten">
       </button>
-      <p>I’m from Michigan. Hover or tap the map to see how we give directions.</p>
+      <p>I’m from <strong>Michigan</strong>. Hover or tap the map to see how we give directions.</p>
     </div>
 
-    <div class="div2">
-      <p>I’m a senior studying information science at MSU.</p>
-   
-      <a href="ruby_gigi.png"><img src="ruby_gigi.png" alt="Gigi Ruby"></a>
+    <div class="div2">     <!-- <p>I’m a senior studying information science at MSU.</p> -->
+      <p>I designed <strong><a href="thirdspace.html">ThirdSpace</a></strong>, a social connection service built on community, trust and empathy. It won <strong>Best Prototype</strong> at the MSU 2026 Designathon.</p>
     </div>
 
     <div class="div3">
-      <p>My favorite musicians are Mike, Alice in Chains, and Jimi Hendrix.</p>
-     
-    
-     <!-- <a href="record.png"><img src="record.png" alt="A record player with a vinyl record spinning on it."></a>
-
-      <div class="turntable" id="turntable" role="button" tabindex="0" aria-label="Play record">
-  <img src="record_.png" alt="" class="record">
-  <img src="record_handle.png" alt="" class="tonearm">
-      -->
-
-
-        <button class="turntable" type="button" aria-pressed="false" aria-label="Spin the record">
-        <img class="record" src="record.png" alt="">
+      <p>My favorite musicians are <strong><span class="muscian_1">MIKE</span></strong>, <strong><span class="muscian_2">Alice in Chains</span></strong>, and <strong><span class="muscian_3">Jimi Hendrix</span></strong>.</p>
+      <button class="turntable" type="button" aria-pressed="false" aria-label="Play record">
+        <img class="record" src="record_.png" alt="">
         <img class="tonearm" src="record_handle.png" alt="">
       </button>
+
+      <div class="record-controls" role="group" aria-label="Record player controls">
+        <button class="volume_button" type="button" aria-pressed="false" aria-label="Turn volume on">
+          <img src="volume_off.png" alt="">
+        </button>
+        <button class="backward_button" type="button" aria-label="Previous record color">
+          <img src="arrow_back_ios_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" alt="">
+        </button>
+        <button class="play_button" type="button" aria-pressed="false" aria-label="Play record">
+          <img src="play_arrow_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" alt="">
+        </button>
+        <button class="forward_button" type="button" aria-label="Next record color">
+          <img src="arrow_forward_ios_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" alt="">
+        </button>
+      </div>
+      
     </div>
  
     
 
     <div class="div4">
-      <p>I designed ThirdSpace, a social connection service built on community, trust and empathy. It won Best Prototype at the MSU 2026 Designathon.</p>
+      <p>I have two dogs, Ruby is sweet while Gigi is sassy!</p>
+
+        <a><img src="ruby_gigi.png" alt="Gigi Ruby"></a>
     </div>
 
     <div class="div5">
-      <p>I’m a student research assistant in MSU’s Department of Media and Information.</p>
+      <p>I'm the founder of the MSU <strong>Humanity-Centered Technology Club</strong>; I strive to create a relationship between people and technology which empowers human flourishing.</p>
     </div>
   </div>
 </section>
 
+
+<!--
 <section id="skills-section">
 <h2 id="skills-header">Skills</h2>
 <ul>
@@ -152,10 +175,13 @@
 <h3 class="step-header">Step 05</h3>
 <h4>Usability Testing</h4>
 <p>Carrying out usability testing with users to locate pain points and use feedback for iteration.</p>
-<h3 class="step-header">Step 06</h3>
+<h3 class="step-header">Step 06</h4>
 <h4>Hand-off & Monitioring</h4>
 <p>Handing off all design-related assets to developers and monitoring relevant performance metrics.</p>
+-->
 </section>
+
+<!--
 <section id="contact-section">
     <h2 id="contact-me-header">Let's work together</h2>
     <p>Open to UX research, product design, and collaborative work that puts people first.</p>
@@ -165,6 +191,20 @@
     <address>
         <p><a href="https://www.linkedin.com/in/michelleparson">LinkedIn →</a></p>
     </address>
+</section>
+-->
+<section id="about-contact">
+    <h2 id="contact-me-header">Let's work together</h2>
+    <p>Open to UX strategy, product design, and collaborative work that puts people first.</p>
+<div class="contact-icons">
+  <a class="email" href="mailto:parsonm2@msu.edu"><img class="contact-icon" src="mail_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" data-light-src="mail_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" data-dark-src="mail_36dp_FFF_FILL0_wght400_GRAD0_opsz40.png" alt="Email me"></a>
+        
+  <a class="linkedin" href="https://www.linkedin.com/in/michelleparson"><img class="contact-icon" src="linkedin_.png" data-light-src="linkedin_.png" data-dark-src="linkedin_logo_white.png" alt="LinkedIn profile"></a>
+  </div>
+  <div class="availability-badge" aria-label="Available for collaboration">
+      <span class="availability-dot" aria-hidden="true"></span>
+      <span>Available for collaboration</span>
+    </div>
 </section>
 </main>
  <footer>
