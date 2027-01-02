@@ -112,13 +112,14 @@ body {
 .darkmode {
   background-color: var(--primary-bg);
   background-image: linear-gradient(
-    120deg,
-    #343943,
-    #3e424b,
-    #45414b,
-    #4a414b,
-    #3e424b
+    135deg,
+    #18181b 0%,
+    #27272a 35%,
+    #3f3f46 70%,
+    #52525b 100%
   );
+  background-size: 300% 300%;
+  animation: dark-gradient-drift 18s ease-in-out infinite;
 }
 
 #projects article {
@@ -194,10 +195,21 @@ nav ul li a {
     to { background-position: 100% 50%; }
 }
 
+@keyframes dark-gradient-drift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     body {
         animation: none;
     }
+
+  .darkmode {
+    animation: none;
+    background-position: 50% 50%;
+  }
 }
 
 #hero-header {
@@ -635,6 +647,22 @@ h3 {
 
 .darkmode #theme-switch svg:last-child{
     display: block; 
+}
+
+#theme-switch .theme-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+#theme-switch .theme-icon-light,
+.darkmode #theme-switch .theme-icon-dark {
+  display: none;
+}
+
+.darkmode #theme-switch .theme-icon-light {
+  display: block;
 }
 
 .card {
@@ -1228,9 +1256,9 @@ ol, li {
   position: relative;
   left: 50%;
   transform: translateX(-50%);
-  width: min(100vw, 1350px, calc((100svh - 180px) * 1.18064));
-  aspect-ratio: 4000 / 3388;
-  margin: 0 0 2rem;
+  width: min(100vw, 1350px, calc((100svh - 180px) * 1.342));
+  aspect-ratio: 1582 / 1179;
+  margin: 0;
   overflow: hidden;
 }
 
@@ -1247,13 +1275,24 @@ ol, li {
   object-fit: fill;
 }
 
+.homepage-clouds {
+  position: relative;
+  left: 50%;
+  display: block;
+  width: 100vw !important;
+  max-width: none !important;
+  height: auto;
+  margin: -1.5rem 0 2rem;
+  transform: translateX(-50%);
+}
+
 body {
-    --logo: url(MPlogo_light.png) no-repeat;
+    --logo: url(logo_355d69_200x134.png) no-repeat;
 
 }
 
 body[data-theme="dark"] {
-    --logo: url(MP_logo-white-dark.png) no-repeat;
+    --logo: url(logo_white_200x134.png) no-repeat;
 }
 
 
@@ -1269,36 +1308,58 @@ body[data-theme="dark"] {
     --article-link-image: url(article_shortcut_36dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.png) no-repeat;
 }
 
-.map-hit {
-  fill: transparent !important;
-  stroke: transparent;
+.portfolio-map__links {
+  overflow: visible;
+}
+
+.map-landmark {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-landmark .map-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.map-landmark .map-glow {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-out;
+}
+
+.map-landmark:hover .map-glow,
+.map-landmark:focus-visible .map-glow {
+  opacity: 1;
+}
+
+.map-landmark:focus-visible .map-hit {
+  stroke: #fff;
   stroke-width: 3;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  pointer-events: fill;
-  cursor: pointer;
 }
 
-.portfolio-map .map-glow {
-  fill: #fff2a8;
-  stroke: none;
-  filter: blur(5px);
-  opacity: 0;
-  transition: opacity 160ms ease-out;
+#map-tip {
+  position: fixed;
+  z-index: 20;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-md, 6px);
+  color: #fff;
+  background: #222;
+  box-shadow: var(--shadow-soft);
+  font-size: 14px;
+  line-height: 1.3;
   pointer-events: none;
 }
 
-.portfolio-map__links a:hover .map-glow,
-.portfolio-map__links a:focus-visible .map-glow {
-  opacity: 0.65;
-}
-
-.portfolio-map__links a:focus-visible .map-hit {
-  stroke: #342614;
+.darkmode #map-tip {
+  color: #12151f;
+  background: #eef;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-map .map-glow {
+  .map-landmark .map-glow {
     transition: none;
   }
 }
@@ -1830,6 +1891,47 @@ main.site {
   object-fit: contain;
 }
 
+#projects article > .project-cover {
+  display: block;
+  width: min(100%, 420px);
+  aspect-ratio: 800 / 436;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-media);
+  transition: transform var(--duration-200) var(--ease-project), box-shadow var(--duration-200) var(--ease-out);
+}
+
+#projects article > .project-cover iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+#projects article > .project-cover:hover,
+#projects article > .project-cover:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+
+#projects article > .project-cover:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #projects article > .project-cover {
+    transition: none;
+  }
+
+  #projects article > .project-cover:hover,
+  #projects article > .project-cover:focus-visible {
+    transform: none;
+  }
+}
+
 @media (min-width: 640px) {
   #projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2105,6 +2207,20 @@ body {
 #tools-section,
 #tools-section h2 {
   font-family: var(--font-family-site);
+}
+
+#hero-statement {
+  color: #3f3f46;
+}
+
+#about > p {
+  width: min(54rem, calc(100% - 2rem));
+  margin: clamp(1.5rem, 4vw, 3rem) auto clamp(1rem, 3vw, 2.5rem);
+  color: #52525b;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: pretty;
 }
 
 #hero h1 {
@@ -2448,4 +2564,97 @@ select {
   .motion-blink {
     animation: none !important;
   }
+}
+
+/* Tighten the vertical flow around the world map, clouds, and first hero section. */
+main.site > .portfolio-map {
+  margin-top: -1rem;
+  margin-bottom: -1.25rem;
+}
+
+main.site > .homepage-clouds {
+  margin-top: -3rem;
+  margin-bottom: 0;
+}
+
+main.site > #hero {
+  margin-top: 8px;
+}
+
+@media (max-width: 639px) {
+  main.site > .portfolio-map {
+    margin-top: -0.5rem;
+    margin-bottom: -1rem;
+  }
+
+  main.site > .homepage-clouds {
+    margin-top: -2rem;
+  }
+
+  main.site > #hero {
+    margin-top: 4px;
+  }
+}
+
+/* Keep homepage supporting copy consistent in both color themes. */
+#projects.project-gallery .project-caption p,
+footer,
+footer p {
+  color: #52525b;
+}
+
+.darkmode #hero-statement,
+.darkmode #about > p,
+.darkmode #projects.project-gallery .project-caption p,
+.darkmode footer,
+.darkmode footer p {
+  color: #fff;
+}
+
+.darkmode #projects.project-gallery .project-caption h3 {
+  color: var(--headertext);
+}
+
+/* Reversible light-mode navigation preview. Change --light-nav-preview to switch it. */
+:root {
+  --light-nav-preview: #355d69;
+}
+
+body:not(.darkmode) {
+  border-top: 20px solid var(--light-nav-preview);
+}
+
+body:not(.darkmode) #menu {
+  background: var(--light-nav-preview);
+}
+
+body:not(.darkmode) #menu nav ul li a,
+body:not(.darkmode) #menu ul li a {
+  color: #fff;
+}
+
+body:not(.darkmode) #menu nav ul li a:hover,
+body:not(.darkmode) #menu ul li a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+body:not(.darkmode) #menu #theme-switch,
+body:not(.darkmode) #menu #theme-switch svg {
+  color: #fff;
+  fill: #fff;
+}
+
+body:not(.darkmode) #menu #theme-switch {
+  background-image: linear-gradient(
+    120deg,
+    rgb(213, 224, 255),
+    rgb(226, 234, 255),
+    rgb(245, 226, 255),
+    rgb(253, 233, 250),
+    rgb(255, 245, 252),
+    rgb(255, 254, 255)
+  );
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+  animation: gradient-bg 8s ease-in-out infinite alternate;
 }

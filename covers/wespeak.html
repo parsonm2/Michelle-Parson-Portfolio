@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>wespeak cover</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif}
+.a{position:absolute;box-sizing:border-box}
+.pill{left:16px;bottom:16px;padding:9px 16px;border-radius:99px;background:#fff;color:#1d1d1f;font-size:15px;box-shadow:0 2px 10px #0001}
+.tray{border-radius:18px 18px 0 0;background:#ffffff40;border:1px solid #ffffff80}
+
+.menu{animation:menu 7s infinite}.bub{animation:bub 7s infinite}.c{animation:c 7s infinite}
+@keyframes menu{0%,18%{height:73px}28%,90%{height:286px}96%,100%{height:73px}}
+@keyframes c{0%{left:700px;top:390px}14%,20%{left:520px;top:168px}42%,58%{left:335px;top:240px}80%,100%{left:700px;top:390px}}
+@keyframes bub{0%,48%{opacity:0;transform:scale(.4)}56%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+html,body{overflow:hidden;background:transparent}</style></head>
+<body>
+<div style="position:relative;width:800px;height:436px;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 15% 25%,#bfe8ff,transparent 55%),radial-gradient(circle at 90% 85%,#fff0a8,transparent 50%),linear-gradient(135deg,#f4fbff,#d3f3de);color:#555"><img class="a" src="images/wespeak.png" alt="We Speak!" style="left: 240px; top: 22px; width: 320px; position: absolute"><div class="a tray" style="left:140px;top:104px;width:520px;height:332px;background:#ffffff80"></div><div class="a menu" style="left:257px;top:118px;width:285px;height:286px;border-radius:16px;background:#fff;box-shadow:0 14px 34px #0002;overflow:hidden"><img src="images/dropdown.png" alt="Language picker listing Amharic, Arabic, Bengali and more" class="a" style="left:-9.8px;top:-5.6px;width:315.0px;max-width:none"><div class="a" style="left:39px;top:144px;width:100px;height:20px;background:#fff;font-size:13px;font-weight:600;line-height:20px;padding-left:3px;color:#5f5f5f">Bengali</div></div><div class="a bub" style="left:566px;top:200px;width:190px;height:112px;border:7px solid #ffd500;border-radius:32px 32px 32px 6px;background:#009ddc;color:#fff;font-size:44px;font-weight:700;display:flex;align-items:center;justify-content:center"><span lang="ar" dir="rtl">مرحبا</span></div><svg class="a c" style="left:700px;top:390px" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#111" stroke="#fff" stroke-width="1.5"></path></svg><div class="a pill">We Speak!&nbsp;<span style="color:#8e8e93">• 2026</span></div></div>
+
+<script>
+function fit(){document.body.style.zoom=innerWidth/800}
+addEventListener('resize',fit);fit();
+</script></body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An experimental interactive project gallery for Michelle Parson's portfolio.">
+  <title>Project Gallery Experiment | Michelle Parson</title>
+  <link rel="stylesheet" href="projects-experiment.css">
+  <script src="projects-experiment.js" defer></script>
+</head>
+<body>
+  <main class="gallery-page">
+    <a class="back-link" href="index.html">← Portfolio home</a>
+    <header class="gallery-header">
+      <p class="eyebrow">Portfolio experiment</p>
+      <h1>Selected projects</h1>
+      <p class="gallery-intro">Hover a cover to reveal its description. Select one to open its project overview.</p>
+    </header>
+
+    <section class="project-grid" aria-label="Selected projects">
+      <article class="project-item">
+        <a class="project-image-link" href="thirdspace.html" data-project="thirdspace" aria-label="Open ThirdSpace project overview">
+          <iframe src="covers/thirdspace.html" title="Animated ThirdSpace cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h2>ThirdSpace</h2>
+          <p>A social connection service built on community, trust and empathy. Winner of Best Prototype at the MSU 2026 Designathon.</p>
+        </div>
+      </article>
+
+      <article class="project-item">
+        <a class="project-image-link" href="jeep.html" data-project="jeep" aria-label="Open Jeep CarPlay project overview">
+          <iframe src="covers/jeep.html" title="Animated Jeep CarPlay cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h2>Jeep × CarPlay Concept</h2>
+          <p>Redesigning Apple CarPlay setup to be more obvious in a 2019 Jeep Compass.</p>
+        </div>
+      </article>
+
+      <article class="project-item">
+        <a class="project-image-link" href="wespeak.html" data-project="wespeak" aria-label="Open We Speak project overview">
+          <iframe src="covers/wespeak.html" title="Animated We Speak cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h2>We Speak!</h2>
+          <p>A language-learning game designed to make classroom fun more accessible.</p>
+        </div>
+      </article>
+
+      <article class="project-item">
+        <a class="project-image-link" href="bestdressed.html" data-project="bestdressed" aria-label="Open Best Dressed project overview">
+          <iframe src="covers/bestdressed.html" title="Animated Best Dressed cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h2>Best Dressed</h2>
+          <p>A create-your-own-adventure dress-up game built with Python and Pygame.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-toolbar">
+      <a class="dialog-expand" href="thirdspace.html" data-dialog-expand aria-label="Expand to full project page">↗ <span>Open full project</span></a>
+      <button class="dialog-close" type="button" aria-label="Close project overview">×</button>
+    </div>
+    <div class="dialog-content">
+      <p class="eyebrow" data-dialog-eyebrow>Project overview</p>
+      <h2 id="dialog-title">Project title</h2>
+      <p id="dialog-description">Project description</p>
+      <a class="dialog-page-link" href="thirdspace.html" data-dialog-page>Visit full project page <span aria-hidden="true">→</span></a>
+    </div>
+  </dialog>
+</body>
+</html>

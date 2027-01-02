@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- I will use a link rel to reference my css style sheet below -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects-home.css">
 
   <!-- The title will store the name of my website, this appears in the browser tab -->
   <title>Michelle Parson Design</title>
@@ -12,15 +13,16 @@
   <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js" defer></script>
   <script src="darkmode.js" defer></script>
   <script src="utilitites.js" defer></script>
-  <link rel="preload" href="world_light_1350.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="world_dark_1350.webp" as="image">
+  <script src="projects-experiment.js" defer></script>
+  <script src="map-interactions.js" defer></script>
+  <link rel="preload" href="updated_my_world_.png" as="image" fetchpriority="high">
 </head>
 <body>
 
   <!-- My header stays the same on every page -->
   <header class="site-header">
   
-        <a class="logo" href="index.html"><img id="site-logo" src="MPlogo_light.png" alt="Michelle Parson logo"></a>
+        <a class="logo" href="index.html"><img id="site-logo" src="logo_355d69_200x134.png" alt="Michelle Parson logo"></a>
 
         <nav id="menu" class="wayfinder" 
     aria-label="Primary">
@@ -35,8 +37,8 @@
         <li><a href="#contact">Contact</a></li>
         <li>
           <button id="theme-switch" type="button" aria-label="Switch between dark and light mode">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#E8EAED"><path d="M12,21q-3.75,0-6.38-2.63T3,12T5.63,5.63T12,3q0.35,0 0.69,0.02q0.34,0.02 0.66,0.07q-1.03,0.73-1.64,1.89T11.1,7.5q0,2.25 1.57,3.82T16.5,12.9q1.38,0 2.53-0.61t1.88-1.64q0.05,0.33 0.07,0.66T21,12q0,3.75-2.63,6.38T12,21Z"/></svg>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#E8EAED"><path d="M8.46,15.54Q7,14.08 7,12Q7,9.92 8.46,8.46T12,7t3.54,1.46T17,12t-1.46,3.54T12,17q-2.07,0-3.54-1.46ZM5,13H1V11H5v2Zm18,0H19V11h4v2ZM11,5V1h2V5H11Zm0,18V19h2v4H11ZM6.4,7.75L3.88,5.32L5.3,3.85l2.4,2.5L6.4,7.75Zm12.3,12.4l-2.42-2.52l1.32-1.38l2.52,2.43L18.7,20.15ZM16.25,6.4l2.43-2.52L20.15,5.3l-2.5,2.4l-1.4-1.3ZM3.85,18.7l2.53-2.43L7.75,17.6L5.33,20.13L3.85,18.7Z"/></svg>
+            <img class="theme-icon theme-icon-dark" src="dark_mode_36dp_355D69_FILL0_wght400_GRAD0_opsz40.png" alt="" aria-hidden="true">
+            <img class="theme-icon theme-icon-light" src="light_mode_24dp_E8EAED_FILL1_wght400_GRAD0_opsz24.svg" alt="" aria-hidden="true">
           </button>
         </li>
       </ul>
@@ -45,77 +47,140 @@
   </header>
   <!-- everything inside of main will live on the home page -->
 <main class="site">
+    <!--<section id="hero">
+   hero statement 
+     <h1 id="hero-header">Hello World!</h1>
+    <h2 id="hero-statement">I'm Michelle! UX Systems Thinker, Human-Centered Designer and Technoid Philosopher based in Michigan.</h2> -->
+    </section>
+
 <div class="portfolio-map">
-
-  <img
-  id="portfolio-map-image"
-  src="world_light_1350.webp"
-  srcset="
-    world_light_640.webp 640w,
-    world_light_1000.webp 1000w,
-    world_light_1350.webp 1350w,
-    world_light_2000.webp 2000w
-  "
-  sizes="(max-width: 1350px) 100vw, 1350px"
-  alt="An illustrated floating town with landmarks you can explore"
-  width="4000"
-  height="3388"
-  loading="eager"
-  fetchpriority="high"
->
-
-  <svg
-    class="portfolio-map__links"
-    viewBox="0 0 1000 847"
-    preserveAspectRatio="none"
-    aria-label="Explore the portfolio"
-  >
-    <a href="about.html" aria-label="Yellow house: About">
-      <ellipse class="map-glow" cx="596" cy="154" rx="49" ry="8" />
-      <polygon class="map-hit" points="566,53 633,53 644,70 629,70 628,94 652,96 671,118 651,118 648,153 641,162 623,161 608,155 578,156 560,161 544,154 546,115 526,114 543,96 564,94 572,72 564,72" />
+  <svg class="portfolio-map__links" viewBox="0 0 1582 1179" role="group" aria-label="Explore the portfolio map">
+    <defs>
+      <image id="world-map-art-new" href="updated_my_world_.png" width="1582" height="1179" />
+      <filter id="map-landmark-glow-new" filterUnits="userSpaceOnUse" x="0" y="0" width="1582" height="1179" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#ffd21f" flood-opacity="1" />
+        <feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#ffd21f" flood-opacity="1" />
+        <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ffffff" flood-opacity="1" />
+      </filter>
+      <clipPath id="map-new-clip-park" clipPathUnits="userSpaceOnUse"><path d="M464.7,677.3L591.7,695.3L691.7,612.3L731.7,592.3L766.7,589.3L811.7,612.3L831.7,637.3L881.7,659.3L981.7,707.3L1071.7,767.3L1083.7,912.3L931.7,907.3L831.7,879.3L731.7,857.3L631.7,837.3L531.7,817.3L471.7,782.3L464.7,767.3Z" /></clipPath>
+      <clipPath id="map-new-clip-playground" clipPathUnits="userSpaceOnUse"><path d="M181.7,402.3L214.7,360.3L289.7,354.3L356.7,369.3L406.7,394.3L473.7,402.3L523.7,400.3L569.7,427.3L573.7,469.3L531.7,495.3L473.7,515.3L406.7,527.3L348.7,527.3L289.7,535.3L256.7,531.3L223.7,498.3L193.7,448.3Z" /></clipPath>
+      <clipPath id="map-new-clip-school" clipPathUnits="userSpaceOnUse"><path d="M276.7,40.3L261.7,39.3L253.7,43.3L222.7,74.3L218.7,88.3L212.7,95.3L187.7,100.3L174.7,100.3L146.7,118.3L121.7,121.3L112.7,132.3L98.7,172.3L93.7,211.3L96.7,214.3L107.7,215.3L120.7,208.3L139.7,203.3L145.7,204.3L150.7,209.3L150.7,221.3L135.7,279.3L135.7,315.3L142.7,326.3L149.7,326.3L160.7,321.3L173.7,321.3L190.7,315.3L221.7,315.3L231.7,318.3L237.7,324.3L239.7,333.3L246.7,338.3L263.7,338.3L295.7,343.3L312.7,330.3L344.7,322.3L354.7,316.3L354.7,300.3L346.7,283.3L346.7,276.3L352.7,267.3L348.7,207.3L365.7,182.3L383.7,168.3L385.7,140.3L362.7,119.3L358.7,105.3L329.7,106.3L324.7,101.3L317.7,81.3Z" /></clipPath>
+      <clipPath id="map-new-clip-home" clipPathUnits="userSpaceOnUse"><path d="M861.7,59.3L971.7,59.3L989.7,85.3L963.7,88.3L965.7,125.3L1009.7,141.3L1034.7,169.3L1011.7,182.3L1009.7,227.3L1015.7,252.3L991.7,259.3L951.7,257.3L926.7,239.3L881.7,237.3L876.7,255.3L851.7,262.3L816.7,257.3L793.7,237.3L801.7,215.3L806.7,182.3L778.7,163.3L831.7,130.3L834.7,129.3L834.7,97.3L849.7,97.3L851.7,127.3L863.7,125.3L864.7,87.3Z" /></clipPath>
+      <clipPath id="map-new-clip-boutique" clipPathUnits="userSpaceOnUse"><path d="M1268.7,255.3L1275.7,276.3L1281.7,311.3L1300.7,330.3L1321.7,353.3L1321.7,388.3L1316.7,430.3L1339.7,476.3L1339.7,493.3L1331.7,511.3L1329.7,545.3L1323.7,597.3L1321.7,622.3L1291.7,615.3L1293.7,585.3L1266.7,580.3L1227.7,582.3L1219.7,585.3L1215.7,611.3L1189.7,607.3L1187.7,582.3L1172.7,557.3L1169.7,495.3L1185.7,469.3L1210.7,442.3L1216.7,384.3L1204.7,372.3L1219.7,349.3L1246.7,322.3L1256.7,311.3L1262.7,280.3Z" /></clipPath>
+      <clipPath id="map-new-clip-heart" clipPathUnits="userSpaceOnUse"><path d="M1119.7,385.3L1139.7,382.3L1162.7,385.3L1176.7,403.3L1173.7,426.3L1154.7,449.3L1135.7,472.3L1131.7,490.3L1146.7,495.3L1146.7,530.3L1123.7,536.3L1077.7,530.3L1059.7,519.3L1062.7,492.3L1087.7,472.3L1095.7,452.3L1085.7,426.3L1087.7,399.3L1103.7,388.3Z" /></clipPath>
+      <clipPath id="map-new-clip-mailbox" clipPathUnits="userSpaceOnUse"><path d="M951.7,289.3L975.7,269.3L990.7,272.3L987.7,313.3L963.7,307.3L951.7,301.3Z" /></clipPath>
+      <clipPath id="map-new-clip-tour" clipPathUnits="userSpaceOnUse"><path d="M141.7,772.3L137.7,779.3L139.7,795.3L137.7,825.3L130.7,831.3L122.7,831.3L110.7,826.3L100.7,827.3L88.7,831.3L78.7,838.3L72.7,851.3L66.7,898.3L52.7,911.3L47.7,919.3L48.7,928.3L52.7,932.3L66.7,937.3L71.7,943.3L71.7,949.3L66.7,959.3L67.7,980.3L70.7,983.3L75.7,982.3L76.7,969.3L81.7,963.3L106.7,958.3L127.7,968.3L163.7,978.3L191.7,1001.3L195.7,1012.3L188.7,1028.3L188.7,1037.3L192.7,1041.3L197.7,1042.3L205.7,1039.3L209.7,1034.3L210.7,1019.3L216.7,1014.3L222.7,1014.3L239.7,1022.3L264.7,1045.3L278.7,1048.3L304.7,1045.3L311.7,1039.3L311.7,1034.3L305.7,1025.3L307.7,1014.3L312.7,1010.3L321.7,1009.3L325.7,1005.3L324.7,964.3L328.7,955.3L328.7,947.3L323.7,933.3L299.7,930.3L292.7,927.3L288.7,922.3L288.7,908.3L283.7,900.3L283.7,894.3L291.7,866.3L299.7,848.3L297.7,837.3L266.7,818.3L247.7,813.3L234.7,803.3L210.7,792.3L194.7,779.3L147.7,771.3Z" /></clipPath>
+      <clipPath id="map-new-clip-car" clipPathUnits="userSpaceOnUse"><path d="M906.7,525.3L901.7,533.3L901.7,544.3L923.7,562.3L924.7,574.3L920.7,583.3L914.7,589.3L909.7,590.3L899.7,585.3L892.7,585.3L883.7,592.3L882.7,605.3L885.7,624.3L902.7,634.3L915.7,638.3L946.7,668.3L957.7,673.3L965.7,682.3L970.7,682.3L980.7,666.3L987.7,661.3L1029.7,656.3L1032.7,652.3L1029.7,635.3L1030.7,627.3L1024.7,616.3L1024.7,610.3L1031.7,603.3L1039.7,604.3L1050.7,610.3L1062.7,608.3L1066.7,602.3L1066.7,589.3L1063.7,580.3L1039.7,556.3L1007.7,556.3L991.7,552.3L974.7,542.3L944.7,545.3L929.7,536.3L920.7,526.3L916.7,524.3Z" /></clipPath>
+    </defs>
+    <use href="#world-map-art-new" />
+    <a class="map-landmark" href="thirdspace.html" aria-label="The park: ThirdSpace project" data-label="ThirdSpace project">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-park)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M464.7,677.3L591.7,695.3L691.7,612.3L731.7,592.3L766.7,589.3L811.7,612.3L831.7,637.3L881.7,659.3L981.7,707.3L1071.7,767.3L1083.7,912.3L931.7,907.3L831.7,879.3L731.7,857.3L631.7,837.3L531.7,817.3L471.7,782.3L464.7,767.3Z" />
     </a>
-
-    <a href="#contact" aria-label="Mailbox: Contact">
-      <ellipse class="map-glow" cx="634" cy="190" rx="12" ry="4" />
-      <polygon class="map-hit" points="620,181 632,174 642,168 647,171 647,185 641,193 625,196 620,192" />
+    <a class="map-landmark" href="wespeak.html" aria-label="Playground: We Speak! project" data-label="We Speak! project">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-playground)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M181.7,402.3L214.7,360.3L289.7,354.3L356.7,369.3L406.7,394.3L473.7,402.3L523.7,400.3L569.7,427.3L573.7,469.3L531.7,495.3L473.7,515.3L406.7,527.3L348.7,527.3L289.7,535.3L256.7,531.3L223.7,498.3L193.7,448.3Z" />
     </a>
-
-    <a href="error.html" aria-label="Heart statue">
-      <ellipse class="map-glow" cx="708" cy="313" rx="24" ry="7" />
-      <polygon class="map-hit" points="692,250 699,239 711,237 722,243 735,236 744,242 748,251 741,269 726,283 726,288 734,294 733,314 719,325 683,316 682,294 702,285 709,282 698,271" />
+    <a class="map-landmark" href="research.html" aria-label="School: Research project" data-label="Research project">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-school)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M276.7,40.3L261.7,39.3L253.7,43.3L222.7,74.3L218.7,88.3L212.7,95.3L187.7,100.3L174.7,100.3L146.7,118.3L121.7,121.3L112.7,132.3L98.7,172.3L93.7,211.3L96.7,214.3L107.7,215.3L120.7,208.3L139.7,203.3L145.7,204.3L150.7,209.3L150.7,221.3L135.7,279.3L135.7,315.3L142.7,326.3L149.7,326.3L160.7,321.3L173.7,321.3L190.7,315.3L221.7,315.3L231.7,318.3L237.7,324.3L239.7,333.3L246.7,338.3L263.7,338.3L295.7,343.3L312.7,330.3L344.7,322.3L354.7,316.3L354.7,300.3L346.7,283.3L346.7,276.3L352.7,267.3L348.7,207.3L365.7,182.3L383.7,168.3L385.7,140.3L362.7,119.3L358.7,105.3L329.7,106.3L324.7,101.3L317.7,81.3Z" />
     </a>
-
-    <a href="bestdressed.html" aria-label="Boutique">
-      <ellipse class="map-glow" cx="793" cy="350" rx="39" ry="8" />
-      <polygon class="map-hit" points="795,167 801,166 807,178 804,194 819,207 829,230 828,256 828,268 840,292 845,300 836,304 835,340 829,353 824,366 815,369 808,350 775,352 766,365 756,360 751,347 744,346 744,302 740,300 748,282 761,264 764,233 776,215 790,198 791,181" />
+    <a class="map-landmark" href="about.html" aria-label="Home: About me" data-label="About me">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-home)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M861.7,59.3L971.7,59.3L989.7,85.3L963.7,88.3L965.7,125.3L1009.7,141.3L1034.7,169.3L1011.7,182.3L1009.7,227.3L1015.7,252.3L991.7,259.3L951.7,257.3L926.7,239.3L881.7,237.3L876.7,255.3L851.7,262.3L816.7,257.3L793.7,237.3L801.7,215.3L806.7,182.3L778.7,163.3L831.7,130.3L834.7,129.3L834.7,97.3L849.7,97.3L851.7,127.3L863.7,125.3L864.7,87.3Z" />
     </a>
-
-    <a href="error.html" aria-label="Car: Auto UX case study">
-      <ellipse class="map-glow" cx="637" cy="383" rx="28" ry="7" />
-      <polygon class="map-hit" points="600,353 605,342 615,333 632,324 643,329 648,336 660,338 670,343 672,352 667,369 670,381 666,389 641,391 631,383 623,381 615,371 606,367" />
+    <a class="map-landmark" href="bestdressed.html" aria-label="Boutique: Best Dressed project" data-label="Best Dressed project">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-boutique)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M1268.7,255.3L1275.7,276.3L1281.7,311.3L1300.7,330.3L1321.7,353.3L1321.7,388.3L1316.7,430.3L1339.7,476.3L1339.7,493.3L1331.7,511.3L1329.7,545.3L1323.7,597.3L1321.7,622.3L1291.7,615.3L1293.7,585.3L1266.7,580.3L1227.7,582.3L1219.7,585.3L1215.7,611.3L1189.7,607.3L1187.7,582.3L1172.7,557.3L1169.7,495.3L1185.7,469.3L1210.7,442.3L1216.7,384.3L1204.7,372.3L1219.7,349.3L1246.7,322.3L1256.7,311.3L1262.7,280.3Z" />
     </a>
-
-    <a href="error.html" aria-label="Playground">
-      <ellipse class="map-glow" cx="299" cy="304" rx="78" ry="10" />
-      <polygon class="map-hit" points="194,243 204,228 221,221 246,218 273,223 307,234 334,238 359,237 384,239 404,251 412,264 416,281 407,293 377,305 351,309 317,313 279,317 252,324 230,319 214,299 201,279 193,261" />
+    <a class="map-landmark" href="about.html" aria-label="Heart statue: My values" data-label="My values">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-heart)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M1119.7,385.3L1139.7,382.3L1162.7,385.3L1176.7,403.3L1173.7,426.3L1154.7,449.3L1135.7,472.3L1131.7,490.3L1146.7,495.3L1146.7,530.3L1123.7,536.3L1077.7,530.3L1059.7,519.3L1062.7,492.3L1087.7,472.3L1095.7,452.3L1085.7,426.3L1087.7,399.3L1103.7,388.3Z" />
     </a>
-
-    <a href="research.html" aria-label="School">
-      <ellipse class="map-glow" cx="231" cy="198" rx="54" ry="8" />
-      <polygon class="map-hit" points="167,186 177,148 192,130 211,115 212,85 219,62 231,50 244,43 260,53 272,75 269,84 270,115 279,131 285,153 291,187 292,203 282,211 233,211 221,200 187,193" />
+    <a class="map-landmark" href="contact.html" aria-label="Mailbox: Contact" data-label="Contact">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-mailbox)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M951.7,289.3L975.7,269.3L990.7,272.3L987.7,313.3L963.7,307.3L951.7,301.3Z" />
     </a>
-
-    <a href="thirdspace.html" aria-label="Fountain park: ThirdSpace project">
-      <ellipse class="map-glow" cx="541" cy="478" rx="43" ry="10" />
-      <polygon class="map-hit" points="339,444 350,406 380,398 411,399 437,386 458,367 477,349 504,344 527,347 552,359 575,377 607,395 638,409 669,429 695,447 701,478 701,532 672,528 644,524 612,529 585,530 557,521 521,506 494,500 468,503 440,500 409,486 375,482 349,470 335,458" />
+    <a class="map-landmark" href="error.html" aria-label="Portfolio tour sign" data-label="Portfolio tour">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-tour)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M141.7,772.3L137.7,779.3L139.7,795.3L137.7,825.3L130.7,831.3L122.7,831.3L110.7,826.3L100.7,827.3L88.7,831.3L78.7,838.3L72.7,851.3L66.7,898.3L52.7,911.3L47.7,919.3L48.7,928.3L52.7,932.3L66.7,937.3L71.7,943.3L71.7,949.3L66.7,959.3L67.7,980.3L70.7,983.3L75.7,982.3L76.7,969.3L81.7,963.3L106.7,958.3L127.7,968.3L163.7,978.3L191.7,1001.3L195.7,1012.3L188.7,1028.3L188.7,1037.3L192.7,1041.3L197.7,1042.3L205.7,1039.3L209.7,1034.3L210.7,1019.3L216.7,1014.3L222.7,1014.3L239.7,1022.3L264.7,1045.3L278.7,1048.3L304.7,1045.3L311.7,1039.3L311.7,1034.3L305.7,1025.3L307.7,1014.3L312.7,1010.3L321.7,1009.3L325.7,1005.3L324.7,964.3L328.7,955.3L328.7,947.3L323.7,933.3L299.7,930.3L292.7,927.3L288.7,922.3L288.7,908.3L283.7,900.3L283.7,894.3L291.7,866.3L299.7,848.3L297.7,837.3L266.7,818.3L247.7,813.3L234.7,803.3L210.7,792.3L194.7,779.3L147.7,771.3Z" />
     </a>
-
-    <a href="error.html" aria-label="Take the portfolio tour">
-      <ellipse class="map-glow" cx="213" cy="508" rx="29" ry="7" />
-      <polygon class="map-hit" points="173,453 190,456 214,466 235,476 260,489 252,514 246,533 225,525 198,515 166,506 171,479" />
+    <a class="map-landmark" href="jeep.html" aria-label="Car: Jeep CarPlay project" data-label="Jeep CarPlay project">
+      <g class="map-glow" filter="url(#map-landmark-glow-new)"><g clip-path="url(#map-new-clip-car)"><use href="#world-map-art-new" /></g></g>
+      <path class="map-hit" d="M906.7,525.3L901.7,533.3L901.7,544.3L923.7,562.3L924.7,574.3L920.7,583.3L914.7,589.3L909.7,590.3L899.7,585.3L892.7,585.3L883.7,592.3L882.7,605.3L885.7,624.3L902.7,634.3L915.7,638.3L946.7,668.3L957.7,673.3L965.7,682.3L970.7,682.3L980.7,666.3L987.7,661.3L1029.7,656.3L1032.7,652.3L1029.7,635.3L1030.7,627.3L1024.7,616.3L1024.7,610.3L1031.7,603.3L1039.7,604.3L1050.7,610.3L1062.7,608.3L1066.7,602.3L1066.7,589.3L1063.7,580.3L1039.7,556.3L1007.7,556.3L991.7,552.3L974.7,542.3L944.7,545.3L929.7,536.3L920.7,526.3L916.7,524.3Z" />
     </a>
   </svg>
+
+  <!-- Previous landmark overlay retained for rollback:
+  <svg class="portfolio-map__links" viewBox="0 0 1800 1525" role="group" aria-label="Explore the portfolio map">
+    <defs>
+      <image id="world-map-art" href="my_world_updated.png" width="1800" height="1525" />
+      <filter id="map-landmark-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1800" height="1525" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#ffd21f" flood-opacity="1" />
+        <feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#ffd21f" flood-opacity="1" />
+        <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ffffff" flood-opacity="1" />
+      </filter>
+      <clipPath id="map-clip-park" clipPathUnits="userSpaceOnUse"><path d="M633,870L760,888L860,805L900,785L935,782L980,805L1000,830L1050,852L1150,900L1240,960L1252,1105L1100,1100L1000,1072L900,1050L800,1030L700,1010L640,975L633,960Z" /></clipPath>
+      <clipPath id="map-clip-playground" clipPathUnits="userSpaceOnUse"><path d="M350,595L383,553L458,547L525,562L575,587L642,595L692,593L738,620L742,662L700,688L642,708L575,720L517,720L458,728L425,724L392,691L362,641Z" /></clipPath>
+      <clipPath id="map-clip-school" clipPathUnits="userSpaceOnUse"><path d="M445,233L430,232L422,236L391,267L387,281L381,288L356,293L343,293L315,311L290,314L281,325L267,365L262,404L265,407L276,408L289,401L308,396L314,397L319,402L319,414L304,472L304,508L311,519L318,519L329,514L342,514L359,508L390,508L400,511L406,517L408,526L415,531L432,531L464,536L481,523L513,515L523,509L523,493L515,476L515,469L521,460L517,400L534,375L552,361L554,333L531,312L527,298L498,299L493,294L486,274Z" /></clipPath>
+      <clipPath id="map-clip-home" clipPathUnits="userSpaceOnUse"><path d="M1030,252L1140,252L1158,278L1132,281L1134,318L1178,334L1203,362L1180,375L1178,420L1184,445L1160,452L1120,450L1095,432L1050,430L1045,448L1020,455L985,450L962,430L970,408L975,375L947,356L1000,323L1003,322L1003,290L1018,290L1020,320L1032,318L1033,280Z" /></clipPath>
+      <clipPath id="map-clip-boutique" clipPathUnits="userSpaceOnUse"><path d="M1437,448L1444,469L1450,504L1469,523L1490,546L1490,581L1485,623L1508,669L1508,686L1500,704L1498,738L1492,790L1490,815L1460,808L1462,778L1435,773L1396,775L1388,778L1384,804L1358,800L1356,775L1341,750L1338,688L1354,662L1379,635L1385,577L1373,565L1388,542L1415,515L1425,504L1431,473Z" /></clipPath>
+      <clipPath id="map-clip-heart" clipPathUnits="userSpaceOnUse"><path d="M1288,578L1308,575L1331,578L1345,596L1342,619L1323,642L1304,665L1300,683L1315,688L1315,723L1292,729L1246,723L1228,712L1231,685L1256,665L1264,645L1254,619L1256,592L1272,581Z" /></clipPath>
+      <clipPath id="map-clip-mailbox" clipPathUnits="userSpaceOnUse"><path d="M1120,482L1144,462L1159,465L1156,506L1132,500L1120,494Z" /></clipPath>
+      <clipPath id="map-clip-tour" clipPathUnits="userSpaceOnUse"><path d="M310,965L306,972L308,988L306,1018L299,1024L291,1024L279,1019L269,1020L257,1024L247,1031L241,1044L235,1091L221,1104L216,1112L217,1121L221,1125L235,1130L240,1136L240,1142L235,1152L236,1173L239,1176L244,1175L245,1162L250,1156L275,1151L296,1161L332,1171L360,1194L364,1205L357,1221L357,1230L361,1234L366,1235L374,1232L378,1227L379,1212L385,1207L391,1207L408,1215L433,1238L447,1241L473,1238L480,1232L480,1227L474,1218L476,1207L481,1203L490,1202L494,1198L493,1157L497,1148L497,1140L492,1126L468,1123L461,1120L457,1115L457,1101L452,1093L452,1087L460,1059L468,1041L466,1030L435,1011L416,1006L403,996L379,985L363,972L316,964Z" /></clipPath>
+      <clipPath id="map-clip-car" clipPathUnits="userSpaceOnUse"><path d="M1075,718L1070,726L1070,737L1092,755L1093,767L1089,776L1083,782L1078,783L1068,778L1061,778L1052,785L1051,798L1054,817L1071,827L1084,831L1115,861L1126,866L1134,875L1139,875L1149,859L1156,854L1198,849L1201,845L1198,828L1199,820L1193,809L1193,803L1200,796L1208,797L1219,803L1231,801L1235,795L1235,782L1232,773L1208,749L1176,749L1160,745L1143,735L1113,738L1098,729L1089,719L1085,717Z" /></clipPath>
+    </defs>
+
+    <use href="#world-map-art" />
+
+    <a class="map-landmark" href="thirdspace.html" aria-label="The park: ThirdSpace project" data-label="ThirdSpace">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-park)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M633,870L760,888L860,805L900,785L935,782L980,805L1000,830L1050,852L1150,900L1240,960L1252,1105L1100,1100L1000,1072L900,1050L800,1030L700,1010L640,975L633,960Z" />
+    </a>
+    <a class="map-landmark" href="error.html" aria-label="Playground" data-label="Playground">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-playground)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M350,595L383,553L458,547L525,562L575,587L642,595L692,593L738,620L742,662L700,688L642,708L575,720L517,720L458,728L425,724L392,691L362,641Z" />
+    </a>
+    <a class="map-landmark" href="research.html" aria-label="School: Research project" data-label="Research project">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-school)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M445,233L430,232L422,236L391,267L387,281L381,288L356,293L343,293L315,311L290,314L281,325L267,365L262,404L265,407L276,408L289,401L308,396L314,397L319,402L319,414L304,472L304,508L311,519L318,519L329,514L342,514L359,508L390,508L400,511L406,517L408,526L415,531L432,531L464,536L481,523L513,515L523,509L523,493L515,476L515,469L521,460L517,400L534,375L552,361L554,333L531,312L527,298L498,299L493,294L486,274Z" />
+    </a>
+    <a class="map-landmark" href="about.html" aria-label="Home: About me" data-label="About me">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-home)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M1030,252L1140,252L1158,278L1132,281L1134,318L1178,334L1203,362L1180,375L1178,420L1184,445L1160,452L1120,450L1095,432L1050,430L1045,448L1020,455L985,450L962,430L970,408L975,375L947,356L1000,323L1003,322L1003,290L1018,290L1020,320L1032,318L1033,280Z" />
+    </a>
+    <a class="map-landmark" href="bestdressed.html" aria-label="Boutique: Best Dressed" data-label="Best Dressed">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-boutique)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M1437,448L1444,469L1450,504L1469,523L1490,546L1490,581L1485,623L1508,669L1508,686L1500,704L1498,738L1492,790L1490,815L1460,808L1462,778L1435,773L1396,775L1388,778L1384,804L1358,800L1356,775L1341,750L1338,688L1354,662L1379,635L1385,577L1373,565L1388,542L1415,515L1425,504L1431,473Z" />
+    </a>
+    <a class="map-landmark" href="thirdspace.html" aria-label="Heart statue: ThirdSpace" data-label="ThirdSpace">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-heart)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M1288,578L1308,575L1331,578L1345,596L1342,619L1323,642L1304,665L1300,683L1315,688L1315,723L1292,729L1246,723L1228,712L1231,685L1256,665L1264,645L1254,619L1256,592L1272,581Z" />
+    </a>
+    <a class="map-landmark" href="contact.html" aria-label="Mailbox: Contact" data-label="Contact">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-mailbox)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M1120,482L1144,462L1159,465L1156,506L1132,500L1120,494Z" />
+    </a>
+    <a class="map-landmark" href="error.html" aria-label="Portfolio tour sign" data-label="Portfolio tour">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-tour)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M310,965L306,972L308,988L306,1018L299,1024L291,1024L279,1019L269,1020L257,1024L247,1031L241,1044L235,1091L221,1104L216,1112L217,1121L221,1125L235,1130L240,1136L240,1142L235,1152L236,1173L239,1176L244,1175L245,1162L250,1156L275,1151L296,1161L332,1171L360,1194L364,1205L357,1221L357,1230L361,1234L366,1235L374,1232L378,1227L379,1212L385,1207L391,1207L408,1215L433,1238L447,1241L473,1238L480,1232L480,1227L474,1218L476,1207L481,1203L490,1202L494,1198L493,1157L497,1148L497,1140L492,1126L468,1123L461,1120L457,1115L457,1101L452,1093L452,1087L460,1059L468,1041L466,1030L435,1011L416,1006L403,996L379,985L363,972L316,964Z" />
+    </a>
+    <a class="map-landmark" href="jeep.html" aria-label="Car: Jeep CarPlay project" data-label="Jeep CarPlay project">
+      <g class="map-glow" filter="url(#map-landmark-glow)"><g clip-path="url(#map-clip-car)"><use href="#world-map-art" /></g></g>
+      <path class="map-hit" d="M1075,718L1070,726L1070,737L1092,755L1093,767L1089,776L1083,782L1078,783L1068,778L1061,778L1052,785L1051,798L1054,817L1071,827L1084,831L1115,861L1126,866L1134,875L1139,875L1149,859L1156,854L1198,849L1201,845L1198,828L1199,820L1193,809L1193,803L1200,796L1208,797L1219,803L1231,801L1235,795L1235,782L1232,773L1208,749L1176,749L1160,745L1143,735L1113,738L1098,729L1089,719L1085,717Z" />
+    </a>
+  </svg>
+  -->
 </div>
+<div id="map-tip" role="tooltip" hidden></div>
+
+  <img
+    class="homepage-clouds"
+    src="clouds_blue.png"
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+  >
 
   <section id="hero">
     <!-- hero statement -->
@@ -123,61 +188,124 @@
     <h2 id="hero-statement">I'm Michelle! UX Systems Thinker, Human-Centered Designer and Technoid Philosopher based in Michigan.</h2> 
     </section>
     <section id="about">
-    <h2 id="about-heading">About</h2>
-   <p>I ask <strong>big questions</strong> about the relationship between <strong>society and technology.</strong> My work bridges <strong>communication sciences, philosophy, and digital antrhopology</strong> to design solutions which empower<strong> human flourishing.</strong></p>
+    <h2 id="about-heading"><!--About--></h2>
+  <p>I ask <strong>big questions</strong> about the relationship between <strong>society and technology.</strong> My work bridges <strong>communication sciences, philosophy, and digital anthropology</strong> to design solutions which empower<strong> human flourishing.</strong></p>
    <!-- <div class="container">
       <a class="tree_image" href="#index.html"><img src="treehardware-removebg-preview.png" alt="Tree roots transform into computer hardware wiring"></a>
     </div> -->
   </section>
    <!-- Here I will contain all of my case studies and projects I want to show off -->
-  <section id="projects">
-    <h2 id="projects-heading">Projects</h2>
-        <!-- Project 1 info here -->
-    
+  <section id="projects" class="project-gallery" aria-labelledby="projects-heading">
+    <header class="gallery-header">
+      <h2 id="projects-heading">Projects</h2>
+     <!--- <p class="gallery-intro">Hover a cover to reveal its description. Select one to open its project overview.</p> -->
+    </header>
+
+    <div class="project-grid" aria-label="Selected projects">
+      <article class="project-item">
+        <a class="project-image-link" href="jeep.html" data-project="jeep" aria-label="Open Jeep CarPlay project overview">
+          <iframe src="covers/jeep.html" title="Animated Jeep CarPlay cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h3>Jeep × CarPlay Concept</h3>
+          <p>Redesigning Apple CarPlay setup to be more obvious in a 2019 Jeep Compass.</p>
+        </div>
+      </article>
+
+      <article class="project-item">
+        <a class="project-image-link" href="wespeak.html" data-project="wespeak" aria-label="Open We Speak project overview">
+          <iframe src="covers/wespeak.html" title="Animated We Speak cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h3>We Speak!</h3>
+          <p>A language-learning game designed to make classroom fun more accessible.</p>
+        </div>
+      </article>
+
+      <article class="project-item">
+        <a class="project-image-link" href="thirdspace.html" data-project="thirdspace" aria-label="Open ThirdSpace project overview">
+          <iframe src="covers/thirdspace.html" title="Animated ThirdSpace cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h3>ThirdSpace</h3>
+          <p>A social connection service built on community, trust and empathy. <!--Winner of Best Prototype at the MSU 2026 Designathon.--></p>
+        </div>
+      </article>
+
+      <article class="project-item">
+        <a class="project-image-link" href="bestdressed.html" data-project="bestdressed" aria-label="Open Best Dressed project overview">
+          <iframe src="covers/bestdressed.html" title="Animated Best Dressed cover" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="project-caption">
+          <h3>Best Dressed</h3>
+          <p>A create-your-own-adventure dress-up game built with Python and Pygame.</p>
+        </div>
+      </article>
+    </div>
+
+    <dialog class="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <div class="dialog-toolbar">
+        <a class="dialog-expand" href="thirdspace.html" data-dialog-expand aria-label="Expand to full project page">↗ <span>Open full project</span></a>
+        <button class="dialog-close" type="button" aria-label="Close project overview">×</button>
+      </div>
+      <div class="dialog-content">
+        <p class="eyebrow">Project overview</p>
+        <h2 id="dialog-title">Project title</h2>
+        <p id="dialog-description">Project description</p>
+        <a class="dialog-page-link" href="thirdspace.html" data-dialog-page>Visit full project page <span aria-hidden="true">→</span></a>
+      </div>
+    </dialog>
+  </section>
+  <!-- Previous projects section retained below for reference and easy restoration:
+  <section id="projects-previous">
+    <h2>Projects</h2>
     <article id="portfolio-article">
-      <h3 id="ux-research-portfolio-heading">UX Research Portfolio</h3>
-         <a class="image" href="#index.html"><img src="portfolio-picture.jpg" alt="Michelle Parson's UX Research Portfolio presentation title screen"></a>
-      <p>A curated collection of UX research and design case studies — methods, findings, and design outcomes across projects.</p>
-      <!-- I will include a link to the individual project's page-->
+      <h3>UX Research Portfolio</h3>
+      <a class="image" href="Michelle_Parson_Portfolio_.pdf"><img src="portfolio-picture.jpg" alt="Michelle Parson's UX Research Portfolio presentation title screen"></a>
+      <p>UX research and design case studies: in pdf format</p>
       <p><a href="Michelle_Parson_Portfolio_.pdf">Download my Portfolio</a></p>
     </article>
-        <!-- Project 2 info here -->
     <article id="thirdspace-article">
-      <h3 id="thirdspace-heading">ThirdSpace: MSU 2026 Designathon Award Winner, Best Prototype</h3>
-       <a class="image" href="#index.html"><img src="third-space.jpg" alt="ThirdSpace logo screen"></a>
-      <!--<p>Inspired by my prior communication research, I wanted to address the issue of lacking access to community in environments that limit mobility. This UI prototypes a public service that connects people with similar interests based on proximity, enabling natural friendships to develop through shared location-based experiences.</p>-->
+      <h3>ThirdSpace</h3>
+      <a class="project-cover" href="thirdspace.html"><iframe src="covers/thirdspace.html" title="Animated ThirdSpace project cover" loading="lazy" tabindex="-1"></iframe></a>
       <p>A social connection service built on community, trust and empathy.</p>
-        <!-- I will include a link to the individual project's page-->
-   <p><a href="thirdspace.html">Learn more about ThirdSpace</a></p>
-   
-  
+      <p><a href="thirdspace.html">Learn more about ThirdSpace</a></p>
     </article>
-    <!-- Project 3 info here -->
+    <article id="jeep-article">
+      <h3>Jeep × CarPlay Concept</h3>
+      <a class="project-cover" href="jeep.html"><iframe src="covers/jeep.html" title="Animated Jeep CarPlay project cover" loading="lazy" tabindex="-1"></iframe></a>
+      <p>Redesigning Apple CarPlay setup to be more obvious in a 2019 Jeep Compass.</p>
+      <p><a href="jeep.html">Learn more about the Jeep CarPlay concept</a></p>
+    </article>
+    <article id="wespeak-article">
+      <h3>We Speak!</h3>
+      <a class="project-cover" href="wespeak.html"><iframe src="covers/wespeak.html" title="Animated We Speak project cover" loading="lazy" tabindex="-1"></iframe></a>
+      <p>A language-learning game designed to make classroom fun more accessible.</p>
+      <p><a href="wespeak.html">Learn more about We Speak!</a></p>
+    </article>
     <article id="research-article">
-      <h3 id="physical-mobility-heading">Physical Mobility and Access to Community Storytelling Networks</h3>
-         <a class="image" href="#index.html"><img src="car-dependency.jpeg" alt="Car-dependent infrastructure isolates community"></a>
-      <!--<p>Examining how mobility infrastructure shapes civic engagement by introducing physical mobility as a structural condition within Communication Infrastructure Theory. How might the way you get to work, school, the library or grocery store enable and/or limit opportunities for social interaction within your community?</p>-->
+      <h3>Physical Mobility and Access to Community Storytelling Networks</h3>
+      <a class="image" href="research.html"><img src="car-dependency.jpeg" alt="Car-dependent infrastructure isolates community"></a>
       <p>Long-term user research on Community Connection and Social Interaction</p>
-         <p><a href="research.html">Learn more about my research</a></p>
+      <p><a href="research.html">Learn more about my research</a></p>
     </article>
-        <!-- Project 4 info here -->
     <article id="bestdressed-article">
-      <h3 id="best-dressed-heading">Best Dressed</h3>
-         <a class="image" href="#index.html"><img src="didyounailthelook.png" alt="Best Dressed loading screen: Did you nail the look?"></a>
-      <p>A create-your-own-adventure dress-up game demonstrating logic tree structures in Python. Players style an outfit, choose their hair, shoes and accessories for a randomly assigned theme (wedding, night out, or picnic) and receive an ending based on their score.</p>
-        <!-- I will include a link to the individual project's page-->
-   <p><a href="bestdressed.html">Learn more about Best Dressed</a></p>
+      <h3>Best Dressed</h3>
+      <a class="project-cover" href="bestdressed.html"><iframe src="covers/bestdressed.html" title="Animated Best Dressed project cover" loading="lazy" tabindex="-1"></iframe></a>
+      <p>A create-your-own-adventure dress-up game built with Python and Pygame.</p>
+      <p><a href="bestdressed.html">Learn more about Best Dressed</a></p>
     </article>
-    
   </section>
+  -->
+ 
 
 <section id="about-contact">
   <div class="contact-icons">
-  <a class="email" href="mailto:parsonm2@msu.edu"><img class="contact-icon" src="mail_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" data-light-src="mail_36dp_01184E_FILL0_wght400_GRAD0_opsz40.png" data-dark-src="mail_36dp_FFF_FILL0_wght400_GRAD0_opsz40.png" alt="Email me"></a>
+  <a class="email" href="mailto:parsonm2@msu.edu"><img class="contact-icon" src="mail_36dp_355D69_FILL0_wght400_GRAD0_opsz40.png" data-light-src="mail_36dp_355D69_FILL0_wght400_GRAD0_opsz40.png" data-dark-src="mail_36dp_FFF_FILL0_wght400_GRAD0_opsz40.png" alt="Email me"></a>
   
   
  
-  <a class="linkedin" href="https://www.linkedin.com/in/michelleparson"><img class="contact-icon" src="linkedin_.png" data-light-src="linkedin_.png" data-dark-src="linkedin_logo_white.png" alt="LinkedIn profile"></a>
+  <a class="linkedin" href="https://www.linkedin.com/in/michelleparson"><img class="contact-icon" src="linkedin_logo_.png" data-light-src="linkedin_logo_.png" data-dark-src="linkedin_logo_white.png" alt="LinkedIn profile"></a>
   </div>
   <div class="availability-badge" aria-label="Available for collaboration">
     <span class="availability-dot" aria-hidden="true"></span>

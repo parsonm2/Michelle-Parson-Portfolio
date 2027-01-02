@@ -1,26 +1,14 @@
 let darkmode = localStorage.getItem('darkmode')
 const themeSwitch = document.getElementById('theme-switch')
 const siteLogo = document.getElementById('site-logo')
-const portfolioMap = document.getElementById('portfolio-map-image')
 const articleLinkImage = document.getElementById('article-link-image')
 const contactIcons = document.querySelectorAll('.contact-icon')
 const aboutClouds = document.querySelector('.clouds')
+const homepageClouds = document.querySelector('.homepage-clouds')
 
 const setThemeImages = (isDark) => {
     if (siteLogo) {
-        siteLogo.src = isDark ? 'MP_logo-white-dark.png' : 'MPlogo_light.png'
-    }
-
-    if (portfolioMap) {
-        const isDarkTheme = isDark
-
-        portfolioMap.src = isDarkTheme
-            ? 'world_dark_1350.webp'
-            : 'world_light_1350.webp'
-
-        portfolioMap.srcset = isDarkTheme
-            ? 'world_dark_640.webp 640w, world_dark_1000.webp 1000w, world_dark_1350.webp 1350w, world_dark_2000.webp 2000w'
-            : 'world_light_640.webp 640w, world_light_1000.webp 1000w, world_light_1350.webp 1350w, world_light_2000.webp 2000w'
+        siteLogo.src = isDark ? 'logo_white_200x134.png' : 'logo_355d69_200x134.png'
     }
 
     if (articleLinkImage) {
@@ -34,7 +22,11 @@ const setThemeImages = (isDark) => {
     })
 
     if (aboutClouds) {
-        aboutClouds.src = isDark ? 'clouds_white_darkmode.png' : 'clouds_.png'
+        aboutClouds.src = isDark ? 'clouds_white_darkmode.png' : 'clouds_blue.png'
+    }
+
+    if (homepageClouds) {
+        homepageClouds.src = isDark ? 'clouds_white_darkmode.png' : 'clouds_blue.png'
     }
 }
 

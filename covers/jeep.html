@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>jeep cover</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif}
+.a{position:absolute;box-sizing:border-box}
+.pill{left:16px;bottom:16px;padding:9px 16px;border-radius:99px;background:#fff;color:#1d1d1f;font-size:15px;box-shadow:0 2px 10px #0001}
+.tray{border-radius:18px 18px 0 0;background:#ffffff40;border:1px solid #ffffff80}
+
+.scr{animation:scr 6s infinite}.cab{animation:cab 6s infinite}.dot{opacity:0;animation:dot 6s infinite}.tap{opacity:0;animation:tap 6s infinite}
+@keyframes cab{0%,8%{transform:translateY(110px)}30%,90%{transform:none}100%{transform:translateY(110px)}}
+@keyframes scr{0%,30%{filter:brightness(.45)}40%,90%{filter:none}100%{filter:brightness(.45)}}
+@keyframes dot{0%,48%{opacity:0;transform:scale(1.4)}56%{opacity:.95;transform:scale(1)}62%{opacity:.95;transform:scale(.7)}68%{opacity:.95;transform:scale(1)}78%,100%{opacity:0}}
+@keyframes tap{0%,61%{opacity:0;transform:scale(.5)}64%{opacity:.9}80%,100%{opacity:0;transform:scale(2.2)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+html,body{overflow:hidden;background:transparent}</style></head>
+<body>
+<div style="position:relative;width:800px;height:436px;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 20% 20%,#c9b98f,transparent 60%),linear-gradient(135deg,#8c9670,#3f4a36)"><img class="a" src="images/jeep.png" alt="Jeep" style="left:330px;top:32px;width:140px;filter:brightness(0) invert(1)"><div class="a tray" style="left:95px;top:90px;width:610px;height:346px"></div><img class="a scr" src="images/phone.png" alt="Redesigned Phone screen with an Open CarPlay button" style="left:120px;top:106px;width:440px;border-radius:14px;box-shadow:0 20px 45px #0006"><div class="a" style="left:590px;top:190px;width:86px;height:92px;border-radius:16px;background:#26282b;color:#ddd;font-size:13px;text-align:center;padding-top:16px">USB<div class="a" style="left:26px;top:52px;width:34px;height:14px;border-radius:4px;background:#000;border:2px solid #777"></div></div><div class="a cab" style="left:615px;top:256px;width:36px;height:180px"><div class="a" style="left:7px;top:0;width:22px;height:14px;background:#bbb"></div><div class="a" style="left:0;top:12px;width:36px;height:42px;border-radius:8px;background:#fff"></div><div class="a" style="left:14px;top:52px;width:8px;height:128px;background:#fff"></div></div><div class="a tap" style="left:470px;top:171px;width:44px;height:44px;border-radius:22px;border:3px solid #fff"></div><div class="a dot" style="left:477px;top:178px;width:30px;height:30px;border-radius:15px;background:#fff;box-shadow:0 0 0 6px #ffffff55,0 3px 10px #0006"></div><div class="a pill">Jeep × CarPlay concept <span style="color:#8e8e93">• 2026</span></div></div>
+
+<script>
+function fit(){document.body.style.zoom=innerWidth/800}
+addEventListener('resize',fit);fit();
+</script></body></html>
